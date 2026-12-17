@@ -1,6 +1,13 @@
 package com.monti.myapplication.ui.components
 
-import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.draw.rotate
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -24,6 +31,11 @@ fun KitCard(
     trailing: (@Composable () -> Unit)? = null,
     details: @Composable ColumnScope.() -> Unit
 ) {
+    val rotation by animateFloatAsState(
+        if (expanded) 180f else 0f,
+        label = "arrow"
+    )
+
     ElevatedCard(
         onClick = { onExpandedChange(!expanded) },
         shape = MaterialTheme.shapes.large,
@@ -32,7 +44,6 @@ fun KitCard(
         Column(
             Modifier
                 .padding(16.dp)
-                .animateContentSize()
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -49,9 +60,19 @@ fun KitCard(
                 }
 
                 trailing?.invoke()
+
+                Text(
+                    text = "⌄",
+                    modifier = Modifier.rotate(rotation),
+                    style = MaterialTheme.typography.titleLarge
+                )
             }
 
-            if (expanded) {
+            AnimatedVisibility(
+                visible = expanded,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut()
+            ) {
                 Column(Modifier.padding(top = 12.dp)) {
                     details()
                 }

@@ -1,5 +1,6 @@
 package com.monti.myapplication
 
+import com.monti.myapplication.ui.components.KitCard
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Arrangement
@@ -90,6 +91,10 @@ enum class AppDestinations(
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
 
+    var cardExpanded by rememberSaveable {
+        mutableStateOf(false)
+    }
+
     Column(
         modifier = modifier.padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -117,6 +122,18 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
             text = "Outlined Button",
             onClick = {},
             style = KitButtonStyle.Outlined
+        )
+
+        KitCard(
+            title = "My Profile",
+            subtitle = "Tap to see details",
+            expanded = cardExpanded,
+            onExpandedChange = { cardExpanded = it },
+            details = {
+                Text("Name: Juan")
+                Text("Email: juan@example.com")
+                Text("Status: Active")
+            }
         )
     }
 }
