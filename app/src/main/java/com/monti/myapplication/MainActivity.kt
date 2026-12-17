@@ -1,5 +1,10 @@
 package com.monti.myapplication
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
+import com.monti.myapplication.ui.components.KitButton
+import com.monti.myapplication.ui.components.KitButtonStyle
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -84,12 +89,36 @@ enum class AppDestinations(
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier,
-        style = MaterialTheme.typography.headlineMedium,
-        color = MaterialTheme.colorScheme.primary
-    )
+
+    Column(
+        modifier = modifier.padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+
+        Text(
+            text = "Hello $name!",
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.primary
+        )
+
+        KitButton(
+            text = "Filled Button",
+            onClick = {},
+            style = KitButtonStyle.Filled
+        )
+
+        KitButton(
+            text = "Tonal Button",
+            onClick = {},
+            style = KitButtonStyle.Tonal
+        )
+
+        KitButton(
+            text = "Outlined Button",
+            onClick = {},
+            style = KitButtonStyle.Outlined
+        )
+    }
 }
 
 @Preview(showBackground = true)
