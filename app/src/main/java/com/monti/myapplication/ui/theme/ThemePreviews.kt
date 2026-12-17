@@ -1,6 +1,6 @@
-
 package com.monti.myapplication.ui
 
+import com.monti.myapplication.ui.components.KitSearchBar
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -131,6 +131,32 @@ private fun KitCardExpandedPreview() {
                     Text("Email: juan@example.com")
                     Text("Status: Active")
                 }
+            )
+        }
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun KitSearchBarPreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            KitSearchBar(
+                value = "Android Compose",
+                onValueChange = {}
+            )
+        }
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun KitSearchBarEmptyPreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            KitSearchBar(
+                value = "",
+                onValueChange = {}
             )
         }
     }

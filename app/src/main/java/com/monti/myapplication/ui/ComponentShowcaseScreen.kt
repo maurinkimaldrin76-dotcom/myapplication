@@ -25,6 +25,7 @@ import com.monti.myapplication.ui.components.KitCard
 import com.monti.myapplication.ui.components.KitTextField
 import com.monti.myapplication.ui.components.Status
 import com.monti.myapplication.ui.components.StatusChip
+import com.monti.myapplication.ui.components.KitSearchBar
 
 
 @Composable
@@ -34,6 +35,7 @@ fun ComponentShowcaseScreen(
     modifier: Modifier = Modifier
 ) {
     var name by rememberSaveable { mutableStateOf("") }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable {
         mutableStateOf(Status.Pending)
@@ -52,6 +54,12 @@ fun ComponentShowcaseScreen(
             Text(
                 "Component Kit",
                 style = MaterialTheme.typography.headlineMedium
+            )
+
+            KitSearchBar(
+                value = searchQuery,
+                onValueChange = { searchQuery = it
+                }
             )
 
             Row(verticalAlignment = Alignment.CenterVertically) {
